@@ -1,0 +1,22 @@
+---
+interface Props {
+	sha256: string;
+	releaseUrl?: string;
+}
+
+const {
+	sha256,
+	releaseUrl = 'https://github.com/0xGaziin/kanso-browser/releases',
+} = Astro.props;
+---
+
+<section class="checksum-box" aria-labelledby="verify-title">
+	<div class="checksum-header">
+		<h2 id="verify-title">Integrity &amp; Releases</h2>
+		<a href={releaseUrl} target="_blank" rel="noopener noreferrer">All releases on GitHub →</a>
+	</div>
+	<p class="checksum-desc">
+		Verify file integrity using SHA-256 before running the installer.
+	</p>
+	<code class="checksum-hash">{sha256}</code>
+</section>

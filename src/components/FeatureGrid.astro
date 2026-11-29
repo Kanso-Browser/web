@@ -1,0 +1,23 @@
+---
+interface FeatureItem {
+	title: string;
+	description: string;
+}
+
+interface Props {
+	items: FeatureItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="features-section" aria-label="Key pillars">
+	<div class="features-grid">
+		{items.map((item) => (
+			<article class="feature-card">
+				<h2>{item.title}</h2>
+				<p>{item.description}</p>
+			</article>
+		))}
+	</div>
+</section>

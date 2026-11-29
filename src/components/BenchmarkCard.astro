@@ -1,0 +1,45 @@
+---
+interface BenchmarkEntry {
+	name: string;
+	memoryMb: number;
+	highlight?: boolean;
+}
+
+interface Props {
+	title?: string;
+	context?: string;
+	entries: BenchmarkEntry[];
+}
+
+const {
+	title = 'Memory Usage',
+	context = '5 open tabs',
+	entries,
+} = Astro.props;
+
+const maxMemory = Math.max(...entries.map((item) => item.memoryMb), 1);
+---
+
+<div class="benchmark-card">
+	<div class="benchmark-header">
+		<span class="benchmark-title">{title}</span>
+		<span class="caption">{context}</span>
+	</div>
+
+	<div class="benchmark-list">
+		{entries.map((item) => {
+			const percentage = Math.round((item.memoryMb / maxMemory) * 100);
+			return (
+				<div class:list={['benchmark-item', { 'is-kanso': item.highlight }]}>
+					<div class="benchmark-meta">
+						<span>{item.name}</span>
+						{item.highlight ? <strong>{item.memoryMb.toLocaleString('en-US')} MB</strong> : <span>{item.memoryMb.toLocaleString('en-US')} MB</span>}
+					</div>
+					<div class="bar-track">
+						<div class="bar-fill" style={`width: ${percentage}%`}></div>
+					</div>
+				</div>
+			);
+		})}
+	</div>
+</div>

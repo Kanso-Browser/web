@@ -1,7 +1,69 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from '../layouts/Layout.astro';
+import PlatformCard from '../components/PlatformCard.astro';
+import ChecksumBox from '../components/ChecksumBox.astro';
+import '../styles/downloads.css';
+
+const releaseVersion = '0.1.0';
+const sha256Sample = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+
+const downloads = [
+	{
+		platform: 'Windows',
+		arch: 'x64 (64-bit)',
+		format: '.exe / .msi',
+		version: releaseVersion,
+		size: 'Lightweight WebView2 build',
+		href: '#windows-download',
+		recommended: true,
+		notes: 'Built for Windows 10/11 with minimal memory overhead.',
+	},
+	{
+		platform: 'Linux',
+		arch: 'x86_64',
+		format: '.AppImage / .deb',
+		version: releaseVersion,
+		size: 'Native desktop package',
+		href: '#linux-download',
+		notes: 'Portable AppImage or Debian-based package for desktop environments.',
+	},
+	{
+		platform: 'Source & Nightly',
+		arch: 'Rust + Tauri',
+		format: 'Source / Tarball',
+		version: releaseVersion,
+		size: 'Repository artifacts',
+		href: 'https://github.com/0xGaziin/kanso-browser',
+		notes: 'Inspect the source code or compile locally from the repository.',
+	},
+];
 ---
 
-<Layout>
-  <h1>test</h1>
+<Layout title="Download Kanso — Efficiency and privacy">
+	<section class="downloads-page">
+		<header class="downloads-hero">
+			<span class="downloads-eyebrow">Kanso Desktop</span>
+			<h1>Download Kanso</h1>
+			<p class="downloads-subtitle">
+				Fast, minimal, and privacy-focused browsing without heavy background bloat.
+			</p>
+		</header>
+
+		<div class="downloads-grid">
+			{downloads.map((item) => (
+				<PlatformCard
+					platform={item.platform}
+					arch={item.arch}
+					format={item.format}
+					version={item.version}
+					size={item.size}
+					href={item.href}
+					recommended={item.recommended}
+					notes={item.notes}
+				/>
+			))}
+		</div>
+
+		<ChecksumBox sha256={sha256Sample} />
+	</section>
 </Layout>

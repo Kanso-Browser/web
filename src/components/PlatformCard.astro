@@ -1,0 +1,46 @@
+---
+interface Props {
+	platform: string;
+	arch: string;
+	format: string;
+	version: string;
+	size: string;
+	href: string;
+	recommended?: boolean;
+	notes?: string;
+}
+
+const {
+	platform,
+	arch,
+	format,
+	version,
+	size,
+	href,
+	recommended = false,
+	notes,
+} = Astro.props;
+---
+
+<article class:list={['platform-card', { recommended }]}>
+	<div class="card-top">
+		<div>
+			<div class="title-row">
+				<h2>{platform}</h2>
+				{recommended && <span class="badge">Recommended</span>}
+			</div>
+			<p class="meta">{arch} · {format} · {size}</p>
+		</div>
+		<span class="version">v{version}</span>
+	</div>
+
+	{notes && <p class="notes">{notes}</p>}
+
+	<a href={href} class="card-action" download>
+		<span>Download {format}</span>
+		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M12 5v14"/>
+			<path d="m19 12-7 7-7-7"/>
+		</svg>
+	</a>
+</article>

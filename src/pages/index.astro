@@ -1,5 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BenchmarkCard from '../components/BenchmarkCard.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import '../styles/index.css';
+
+const memoryBenchmarks = [
+	{ name: 'Kanso', memoryMb: 266, highlight: true },
+	{ name: 'Brave', memoryMb: 820 },
+	{ name: 'Chrome', memoryMb: 1110 },
+];
+
+const features = [
+	{
+		title: 'Lean Memory Footprint',
+		description: 'Keeps RAM usage low across active tabs so background processes do not starve the rest of your system.',
+	},
+	{
+		title: 'Privacy by Default',
+		description: 'Built without bloated tracking layers or unnecessary background services running behind your sessions.',
+	},
+	{
+		title: 'Rust, Tauri & WebView2',
+		description: 'Combines a lightweight desktop shell with system WebView2 instead of shipping a massive duplicated runtime.',
+	},
+];
+
+const steps = [
+	{
+		step: '01',
+		title: 'Download the installer',
+		description: 'Grab the latest Kanso package for your system from the downloads page.',
+	},
+	{
+		step: '02',
+		title: 'Run and configure',
+		description: 'Open Kanso, adjust your preferences, and pick up right where you left off.',
+	},
+	{
+		step: '03',
+		title: 'Browse with less overhead',
+		description: 'Keep more memory free for your editor, games, or daily tasks.',
+	},
+];
 ---
 
 <Layout>
@@ -12,183 +54,40 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 		</div>
 
-		<div class="benchmark-card">
-			<div class="benchmark-header">
-				<span class="benchmark-title">Memory Usage</span>
-				<span class="caption">5 open tabs</span>
-			</div>
+		<BenchmarkCard entries={memoryBenchmarks} />
+	</section>
 
-			<div class="benchmark-list">
-				<div class="benchmark-item is-kanso">
-					<div class="benchmark-meta">
-						<span>Kanso</span>
-						<strong>266 MB</strong>
-					</div>
-					<div class="bar-track">
-						<div class="bar-fill" style="width: 24%"></div>
-					</div>
-				</div>
+	<FeatureGrid items={features} />
 
-				<div class="benchmark-item">
-					<div class="benchmark-meta">
-						<span>Brave</span>
-						<span>820 MB</span>
-					</div>
-					<div class="bar-track">
-						<div class="bar-fill" style="width: 74%"></div>
-					</div>
-				</div>
+	<section id="getting-started" class="getting-started-section">
+		<div class="section-header">
+			<h2>Getting Started</h2>
+			<span class="caption">Up and running in three quick steps</span>
+		</div>
 
-				<div class="benchmark-item">
-					<div class="benchmark-meta">
-						<span>Chrome</span>
-						<span>1,110 MB</span>
-					</div>
-					<div class="bar-track">
-						<div class="bar-fill" style="width: 100%"></div>
-					</div>
-				</div>
-			</div>
+		<div class="steps-grid">
+			{steps.map((item) => (
+				<article class="step-card">
+					<span class="step-number">{item.step}</span>
+					<h3>{item.title}</h3>
+					<p>{item.description}</p>
+				</article>
+			))}
 		</div>
 	</section>
 
-	<style>
-		.hero-section {
-			display: flex;
-			flex-direction: column;
-			gap: 36px;
-			width: 100%;
-			max-width: 1080px;
-			margin: auto;
-			padding: 40px 20px;
-		}
-
-		#hero-inner {
-			display: flex;
-			flex-direction: column;
-			gap: 20px;
-		}
-
-		h1 {
-			font-size: clamp(2rem, 5vw, 3.25rem);
-			font-weight: 600;
-			line-height: 1.12;
-			letter-spacing: -0.025em;
-			color: var(--fg);
-		}
-
-		.hero-actions {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 10px;
-		}
-
-		.btn-primary {
-			display: inline-flex;
-			align-items: center;
-			padding: 11px 20px;
-			border-radius: 8px;
-			background-color: var(--accent-bg);
-			color: var(--accent-fg);
-			font-size: 0.9375rem;
-			font-weight: 600;
-			transition: opacity 0.15s ease;
-		}
-
-		.btn-primary:hover {
-			opacity: 0.9;
-		}
-
-		.caption {
-			color: var(--fg-muted);
-			font-size: 13px;
-		}
-
-		.benchmark-card {
-			width: 100%;
-			padding: 22px;
-			border-radius: 12px;
-			background-color: var(--surface);
-			border: 1px solid var(--border);
-			display: flex;
-			flex-direction: column;
-			gap: 20px;
-		}
-
-		.benchmark-header {
-			display: flex;
-			align-items: baseline;
-			justify-content: space-between;
-		}
-
-		.benchmark-title {
-			font-size: 0.9375rem;
-			font-weight: 600;
-			color: var(--fg);
-		}
-
-		.benchmark-list {
-			display: flex;
-			flex-direction: column;
-			gap: 16px;
-		}
-
-		.benchmark-item {
-			display: flex;
-			flex-direction: column;
-			gap: 6px;
-		}
-
-		.benchmark-meta {
-			display: flex;
-			justify-content: space-between;
-			font-size: 0.875rem;
-			color: var(--fg-muted);
-		}
-
-		.is-kanso .benchmark-meta {
-			color: var(--fg);
-			font-weight: 600;
-		}
-
-		.bar-track {
-			width: 100%;
-			height: 8px;
-			border-radius: 999px;
-			background-color: rgba(220, 214, 200, 0.08);
-			overflow: hidden;
-		}
-
-		.bar-fill {
-			height: 100%;
-			border-radius: 999px;
-			background-color: var(--fg-muted);
-			opacity: 0.45;
-		}
-
-		.is-kanso .bar-fill {
-			background-color: var(--fg);
-			opacity: 1;
-		}
-
-		@media (min-width: 768px) {
-			.hero-section {
-				flex-direction: row;
-				align-items: center;
-				justify-content: space-between;
-				gap: 48px;
-				padding: 64px 28px;
-			}
-
-			#hero-inner {
-				flex: 1.2;
-			}
-
-			.benchmark-card {
-				flex: 1;
-				max-width: 420px;
-			}
-		}
-	</style>
+	<section class="cta-section" aria-label="Repository and download">
+		<div class="cta-box">
+			<div>
+				<h2>Try Kanso on your desktop</h2>
+				<p>Explore the code or download the latest build for Windows.</p>
+			</div>
+			<div class="cta-links">
+				<a href="/downloads" class="btn-primary">Download Kanso</a>
+				<a href="https://github.com/0xGaziin/kanso-browser" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+					GitHub Repository
+				</a>
+			</div>
+		</div>
+	</section>
 </Layout>
